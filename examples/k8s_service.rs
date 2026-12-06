@@ -132,41 +132,12 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
     initialized.store(true, Ordering::SeqCst);
 
     axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal(draining))
+        .with_graceful_shutdown(async {
+            shutdown_kit::shutdown_signal().await;
+            draining.store(true, Ordering::SeqCst);
+        })
         .await?;
 
     println!("shutdown complete");
     Ok(())
-}
-
-/// Resolves on SIGINT or SIGTERM (the signal Kubernetes sends), then marks
-/// the pod as draining so `/readyz` starts returning 503 while axum drains
-/// in-flight connections.
-async fn shutdown_signal(draining: Arc<AtomicBool>) {
-    let ctrl_c = async {
-        if tokio::signal::ctrl_c().await.is_err() {
-            eprintln!("failed to listen for ctrl-c");
-        }
-    };
-
-    #[cfg(unix)]
-    let terminate = async {
-        match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
-            Ok(mut sig) => {
-                sig.recv().await;
-            }
-            Err(err) => eprintln!("failed to install SIGTERM handler: {err}"),
-        }
-    };
-
-    #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
-
-    tokio::select! {
-        _ = ctrl_c => {},
-        _ = terminate => {},
-    }
-
-    println!("shutdown signal received; marking pod as draining");
-    draining.store(true, Ordering::SeqCst);
 }
