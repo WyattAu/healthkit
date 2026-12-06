@@ -131,10 +131,11 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
     // Initialization is complete: flip the startup probe to healthy.
     initialized.store(true, Ordering::SeqCst);
 
+    let drain_flag = draining.clone();
     axum::serve(listener, app)
-        .with_graceful_shutdown(async {
+        .with_graceful_shutdown(async move {
             shutdown_kit::shutdown_signal().await;
-            draining.store(true, Ordering::SeqCst);
+            drain_flag.store(true, Ordering::SeqCst);
         })
         .await?;
 
