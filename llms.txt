@@ -1,10 +1,10 @@
 # healthkit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Health check endpoints for Rust: liveness, readiness, and startup probes with dependency checking for Kubernetes and Docker. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [healthkit](https://docs.rs/healthkit): v?, 
+- [healthkit](https://docs.rs/healthkit): v1.3.2, Health check endpoints for Rust: liveness, readiness, and startup probes with dependency checking for Kubernetes and Docker
 
 ## Docs
 
