@@ -1,0 +1,3 @@
+# ADR-0011: pinned to stable, matching CI.
+[toolchain]
+channel = "stable"
