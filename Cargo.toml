@@ -97,3 +97,6 @@ tier = "L2"
 # `signal` needs mio, which has no wasm support.
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 tokio = { version = "1", features = ["signal"] }
+
+[profile.test]
+overflow-checks = true
