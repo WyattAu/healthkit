@@ -27,3 +27,16 @@ in the estate-keys skill. Dogfood before writing: `gh search code --owner WyattA
 
 - (lessons that cost real debugging time)
 <!-- end hand-authored -->
+
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Contract, hard rules, known traps | `AGENTS.md` |
+| Requirements | `REQUIREMENTS.md` |
+| Crate entry point and types | `src/lib.rs`, `src/types.rs` |
+| Check registry and metrics | `src/registry.rs`, `src/metrics.rs` |
+| Built-in checks | `src/checks/` |
+| Axum route integration | `src/axum.rs`, `tests/axum_routes.rs` |
+| Facade and Prometheus tests | `tests/metrics_facade.rs`, `tests/prometheus_metrics.rs` |
+| Threat model | `THREAT-MODEL.md` |
