@@ -1,0 +1,16 @@
+# healthkit
+
+> <!-- gen-agents-md v1 managed: begin (regenerate with scripts/gen-agents-md.py) --> Generated 2026-12-09 from engineering-standards/estate.yml.
+
+- [AGENTS.md](AGENTS.md)
+- [REQUIREMENTS.md](REQUIREMENTS.md)
+- [THREAT-MODEL.md](THREAT-MODEL.md)
+- [axum.rs](src/axum.rs)
+- [checks](src/checks/)
+- [lib.rs](src/lib.rs)
+- [metrics.rs](src/metrics.rs)
+- [registry.rs](src/registry.rs)
+- [types.rs](src/types.rs)
+- [axum_routes.rs](tests/axum_routes.rs)
+- [metrics_facade.rs](tests/metrics_facade.rs)
+- [prometheus_metrics.rs](tests/prometheus_metrics.rs)
